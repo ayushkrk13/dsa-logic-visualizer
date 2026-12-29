@@ -4,14 +4,20 @@ interface LearningPanelProps {
   definition: TreeDefinition;
   onExample: (example: TreeExample) => void;
   busy: boolean;
+  onHide?: () => void;
 }
 
-export function LearningPanel({ definition, onExample, busy }: LearningPanelProps) {
+export function LearningPanel({ definition, onExample, busy, onHide }: LearningPanelProps) {
   return (
     <section className="panel learning-panel">
       <div className="panel-title">
         <span>07 / {definition.shortLabel} EXAMPLES</span>
         <span className="panel-title-rule" />
+        {onHide && (
+          <button type="button" className="panel-hide-btn" onClick={onHide} title="Hide examples panel">
+            HIDE ✕
+          </button>
+        )}
       </div>
       <p className="learning-intro">
         Load a curated sequence for <strong>{definition.name}</strong> and step through every decision from Java.

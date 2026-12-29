@@ -8,6 +8,7 @@ interface InfoPanelProps {
   showHeight: boolean;
   onToggleHeight: () => void;
   onSelect: (order: number | null) => void;
+  onHide?: () => void;
 }
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
@@ -27,7 +28,7 @@ function flattenMulti(root: NodeDto | null): NodeDto[] {
 }
 
 export function InfoPanel({
-  definition, state, snapshot, selectedOrder, showHeight, onToggleHeight, onSelect,
+  definition, state, snapshot, selectedOrder, showHeight, onToggleHeight, onSelect, onHide,
 }: InfoPanelProps) {
   const binaryNodes = definition.multiWay ? [] : flattenBinary(state.root).sort((a, b) => a.order - b.order);
   const multiNodes = definition.multiWay ? flattenMulti(state.root) : [];
@@ -38,6 +39,11 @@ export function InfoPanel({
       <div className="panel-title">
         <span>05 / ALGORITHM TELEMETRY</span>
         <span className="panel-title-rule" />
+        {onHide && (
+          <button type="button" className="panel-hide-btn" onClick={onHide} title="Hide telemetry">
+            HIDE ✕
+          </button>
+        )}
       </div>
 
       <div className="stats-grid">

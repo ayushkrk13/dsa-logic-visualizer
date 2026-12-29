@@ -3,9 +3,10 @@ import type { TreeDefinition } from '../types';
 
 interface TreeDefinitionBannerProps {
   definition: TreeDefinition;
+  onHide?: () => void;
 }
 
-export function TreeDefinitionBanner({ definition }: TreeDefinitionBannerProps) {
+export function TreeDefinitionBanner({ definition, onHide }: TreeDefinitionBannerProps) {
   const [expanded, setExpanded] = useState(true);
 
   return (
@@ -18,8 +19,13 @@ export function TreeDefinitionBanner({ definition }: TreeDefinitionBannerProps) 
           className="definition-toggle"
           onClick={() => setExpanded((value) => !value)}
         >
-          {expanded ? 'HIDE GUIDE' : 'SHOW GUIDE'}
+          {expanded ? 'COLLAPSE' : 'EXPAND'}
         </button>
+        {onHide && (
+          <button type="button" className="panel-hide-btn" onClick={onHide} title="Hide definition panel">
+            HIDE ✕
+          </button>
+        )}
       </div>
 
       <div className="definition-head">

@@ -2,7 +2,7 @@ package com.avlvision.tree;
 
 import java.util.List;
 
-/** Definition, structural rules, complexity, and worked examples for one tree formation. */
+/** Definition, structural rules, characteristics, complexity, and worked examples for one tree formation. */
 public record TreeDefinitionDto(
         String id,
         String name,
@@ -17,6 +17,14 @@ public record TreeDefinitionDto(
         boolean multiWay,
         boolean usesColors,
         boolean usesRotations,
-        List<TreeExampleDto> examples
+        List<TreeExampleDto> examples,
+        String emoji,
+        String analogy,
+        String meme,
+        String heightBound,
+        String rebalanceCost,
+        String memoryProfile,
+        List<String> pros,
+        List<String> cons
 ) {
 }

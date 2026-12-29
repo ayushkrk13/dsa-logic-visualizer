@@ -1,6 +1,10 @@
-/** Mirrors the JSON DTOs produced by the Java Spring Boot engine. */
+/** Mirrors the JSON DTOs produced by the Java Spring Boot engine + DSA Studio models. */
 
 export type TreeType = 'AVL' | 'BST' | 'RED_BLACK' | 'B_TREE' | 'B_PLUS';
+
+export type ProgrammingLanguage = 'python' | 'java' | 'cpp' | 'javascript';
+
+export type AppViewMode = 'TREES' | 'DSA' | 'LANGUAGES';
 
 export interface NodeDto {
   value: number;
@@ -99,6 +103,123 @@ export interface TreeDefinition {
   usesColors: boolean;
   usesRotations: boolean;
   examples: TreeExample[];
+  emoji?: string;
+  analogy?: string;
+  meme?: string;
+  heightBound?: string;
+  rebalanceCost?: string;
+  memoryProfile?: string;
+  pros?: string[];
+  cons?: string[];
 }
 
 export type RotationCase = 'LL' | 'RR' | 'LR' | 'RL';
+
+export type VisualizerKind =
+  | 'complexity-plot'
+  | 'bitmask'
+  | 'two-pointers'
+  | 'kadane'
+  | 'hashing'
+  | 'recursion-stack'
+  | 'nqueens'
+  | 'linked-list'
+  | 'monotonic-stack'
+  | 'lru-cache'
+  | 'binary-search'
+  | 'sorting'
+  | 'heap'
+  | 'trie'
+  | 'graph-traversal'
+  | 'graph-dijkstra'
+  | 'union-find'
+  | 'dp-knapsack'
+  | 'greedy-activity'
+  | 'segment-tree'
+  | 'kmp';
+
+export interface CodeSnippets {
+  python: string[];
+  java: string[];
+  cpp: string[];
+  javascript: string[];
+}
+
+export interface DsaVisualState {
+  kind: VisualizerKind;
+  array?: number[];
+  pointers?: { label: string; index: number; color?: 'red' | 'white' | 'muted' }[];
+  activeIndices?: number[];
+  sortedIndices?: number[];
+  swappedIndices?: number[];
+  windowRange?: [number, number];
+  bits?: { label: string; value: number; mask?: number }[];
+  buckets?: { index: number; items: string[] }[];
+  stackFrames?: { title: string; detail: string; active?: boolean }[];
+  board?: { size: number; queens: [number, number][]; trying?: [number, number]; conflict?: boolean };
+  linkedNodes?: { id: string; value: number; nextIdx: number | null; badge?: string }[];
+  cacheItems?: { key: string; val: string; recent?: boolean }[];
+  heapArray?: number[];
+  trieWords?: { prefix: string; active?: boolean; found?: boolean }[];
+  graph?: {
+    nodes: { id: string; x: number; y: number; dist?: string; visited?: boolean; current?: boolean }[];
+    edges: { from: string; to: string; weight?: number; directed?: boolean; active?: boolean }[];
+    auxiliaryLabel?: string;
+    auxiliaryItems?: string[];
+  };
+  dsu?: { parent: number[]; rank: number[]; activePair?: [number, number] };
+  dpGrid?: {
+    rowLabels: string[];
+    colLabels: string[];
+    cells: number[][];
+    activeCell?: [number, number];
+    dependencyCells?: [number, number][];
+  };
+  intervals?: { name: string; start: number; end: number; status: 'pending' | 'picked' | 'rejected' | 'checking' }[];
+  segmentTree?: { values: number[]; activeIdx?: number; queryRange?: [number, number] };
+  kmpData?: { text: string; pattern: string; lps: number[]; i: number; j: number; matchedAt?: number[] };
+  complexityCurves?: { n: number };
+}
+
+export interface DsaStepFrame {
+  index: number;
+  title: string;
+  explanation: string;
+  activeLines: Record<ProgrammingLanguage, number[]>;
+  variables: { name: string; value: string }[];
+  visual: DsaVisualState;
+  badge?: string;
+}
+
+export interface DsaTopic {
+  id: string;
+  moduleId: string;
+  title: string;
+  emoji: string;
+  tagline: string;
+  definition: string;
+  analogy: string;
+  meme: string;
+  joke: string;
+  patterns: string[];
+  gotchas: string[];
+  timeComplexity: string;
+  spaceComplexity: string;
+  visualizer: VisualizerKind;
+  defaultInput: string;
+  inputHint: string;
+  presets: { label: string; input: string }[];
+  code: CodeSnippets;
+  linkToTreeLab?: TreeType;
+}
+
+export interface DsaModule {
+  id: string;
+  number: string;
+  title: string;
+  emoji: string;
+  subtitle: string;
+  track: 'CORE' | 'ADVANCED';
+  overview: string;
+  topics: DsaTopic[];
+}

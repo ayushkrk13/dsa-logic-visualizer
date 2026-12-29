@@ -6,6 +6,7 @@ interface ExplanationPanelProps {
   steps: Snapshot[];
   index: number;
   onGoto: (index: number) => void;
+  onHide?: () => void;
 }
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
@@ -49,7 +50,7 @@ const solutionFor: Record<string, string> = {
   MERGE: 'Merge Sibling Nodes with Parent Separator',
 };
 
-export function ExplanationPanel({ definition, snapshot, steps, index, onGoto }: ExplanationPanelProps) {
+export function ExplanationPanel({ definition, snapshot, steps, index, onGoto, onHide }: ExplanationPanelProps) {
   const nodes = definition.multiWay ? [] : flattenBinary(snapshot?.root ?? null);
   const byOrder = new Map(nodes.map((node) => [node.order, node]));
   const unbalanced = snapshot?.unbalancedOrder != null ? byOrder.get(snapshot.unbalancedOrder) : undefined;
@@ -66,6 +67,11 @@ export function ExplanationPanel({ definition, snapshot, steps, index, onGoto }:
       <div className="panel-title">
         <span>04 / STEP EXPLAINER</span>
         <span className="panel-title-rule" />
+        {onHide && (
+          <button type="button" className="panel-hide-btn" onClick={onHide} title="Hide step explainer">
+            HIDE ✕
+          </button>
+        )}
       </div>
 
       <div className="explanation-head">

@@ -4,9 +4,10 @@ interface HistoryPanelProps {
   definition: TreeDefinition;
   state: TreeState;
   snapshot: Snapshot | null;
+  onHide?: () => void;
 }
 
-export function HistoryPanel({ definition, state, snapshot }: HistoryPanelProps) {
+export function HistoryPanel({ definition, state, snapshot, onHide }: HistoryPanelProps) {
   const activeOrder = snapshot?.insertedOrder;
   const logLabel = definition.multiWay
     ? 'SPLIT & MERGE LOG'
@@ -19,6 +20,11 @@ export function HistoryPanel({ definition, state, snapshot }: HistoryPanelProps)
       <div className="panel-title">
         <span>06 / INSERTION &amp; REBALANCE LOG</span>
         <span className="panel-title-rule" />
+        {onHide && (
+          <button type="button" className="panel-hide-btn" onClick={onHide} title="Hide log panel">
+            HIDE ✕
+          </button>
+        )}
       </div>
 
       <div className="subhead">INSERTION HISTORY <span>PERMANENT ORDER</span></div>

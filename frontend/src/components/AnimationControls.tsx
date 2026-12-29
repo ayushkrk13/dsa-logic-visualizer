@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { Speed } from '../hooks/useAnimationController';
 
 interface AnimationControlsProps {
@@ -19,6 +20,26 @@ export function AnimationControls({
 }: AnimationControlsProps) {
   const progress = total > 1 ? (index / (total - 1)) * 100 : 0;
   const disabled = total === 0;
+
+  useEffect(() => {
+    if (disabled) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const tag = (event.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (event.code === 'Space') {
+        event.preventDefault();
+        onPlayPause();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        onPrevious();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        onNext();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [disabled, onPlayPause, onPrevious, onNext]);
 
   return (
     <section className="panel controls-panel">
@@ -42,6 +63,7 @@ export function AnimationControls({
 
       <div className="control-meta">
         <span>STEP {String(total === 0 ? 0 : index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+        <span className="kbd-hint">SPACE / ← / →</span>
         <label className="speed-label" htmlFor="speed-select">SPEED</label>
         <select
           id="speed-select"

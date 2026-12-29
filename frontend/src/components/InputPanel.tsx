@@ -9,9 +9,10 @@ interface InputPanelProps {
   onClear: () => void;
   busy: boolean;
   message: string;
+  onHide?: () => void;
 }
 
-export function InputPanel({ onInsert, onInsertAll, onDelete, onRandom, onClear, busy, message }: InputPanelProps) {
+export function InputPanel({ onInsert, onInsertAll, onDelete, onRandom, onClear, busy, message, onHide }: InputPanelProps) {
   const [raw, setRaw] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -57,6 +58,11 @@ export function InputPanel({ onInsert, onInsertAll, onDelete, onRandom, onClear,
       <div className="panel-title">
         <span>01 / NODE INPUT</span>
         <span className="panel-title-rule" />
+        {onHide && (
+          <button type="button" className="panel-hide-btn" onClick={onHide} title="Hide input panel">
+            HIDE ✕
+          </button>
+        )}
       </div>
 
       <label className="field-label" htmlFor="node-input">VALUES</label>

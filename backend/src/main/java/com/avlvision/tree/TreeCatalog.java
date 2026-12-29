@@ -2,7 +2,7 @@ package com.avlvision.tree;
 
 import java.util.List;
 
-/** Static educational catalog: definitions, formation rules, complexities, and examples per tree type. */
+/** Static educational catalog: definitions, formation rules, characteristics, memes, complexities, and examples per tree type. */
 public final class TreeCatalog {
 
     private static final List<TreeDefinitionDto> CATALOG = List.of(
@@ -36,7 +36,15 @@ public final class TreeCatalog {
                                     "Inner zig-zag: rotate right at 30, then left at 10."),
                             new TreeExampleDto("MIX", "Mixed Sequence", List.of(21, 26, 30, 9, 4, 14),
                                     "Multiple insertions showing RR and LR rotations with permanent #orders.")
-                    )
+                    ),
+                    "⚖️",
+                    "Think of a perfectionist gymnast on a tightrope: if one side leans even 2 levels heavier than the other, they instantly do a spin (rotation) to snap back to harmony!",
+                    "AVL Tree when |BF| hits 2: 'Excuse me sir, that's illegal. Prepare to be rotated 🌀😤'",
+                    "≤ 1.44 log₂(n)",
+                    "Insert: ≤ 2 rotations · Delete: up to O(log n)",
+                    "Stores height + 2 child pointers per node",
+                    List.of("Fastest lookups among BSTs due to tightest height bound", "Predictable O(log n) worst case for all ops"),
+                    List.of("Deletions may cascade multiple rotations up to root", "Extra integer height field per node")
             ),
             new TreeDefinitionDto(
                     TreeType.BST.name(),
@@ -66,7 +74,15 @@ public final class TreeCatalog {
                                     "Descending values skew left — switch to AVL to contrast!"),
                             new TreeExampleDto("MIX", "Unrotated Mix", List.of(21, 26, 30, 9, 4, 14),
                                     "Notice |BF| > 1 nodes stay unrotated unlike in AVL.")
-                    )
+                    ),
+                    "🌿",
+                    "Like a game of Higher-or-Lower: smaller numbers go left, bigger numbers go right. Nobody cleans up the room afterward, so sorted inputs make a giant leaning tower!",
+                    "Me: inserts [1, 2, 3, 4, 5] into a plain BST. BST: 'Look at me. I am a Linked List now. 😎➡️'",
+                    "log₂(n) best · n worst (skewed)",
+                    "0 rotations (never rebalances)",
+                    "Minimal: value + left + right pointers",
+                    List.of("Dead simple to implement and reason about", "Zero rebalancing overhead on random data"),
+                    List.of("Degrades to O(n) linked list on sorted data", "No worst-case height guarantee")
             ),
             new TreeDefinitionDto(
                     TreeType.RED_BLACK.name(),
@@ -96,7 +112,15 @@ public final class TreeCatalog {
                                     "Sorted inserts stay balanced with alternating recolors and left rotations."),
                             new TreeExampleDto("MIX", "Mixed Sequence", List.of(21, 26, 30, 9, 4, 14),
                                     "Compare final structure and rotation count against AVL.")
-                    )
+                    ),
+                    "🔴",
+                    "Imagine a strict dress code at a club: the bouncer (root) wears BLACK, two people in RED can never stand parent-to-child, and every exit path passes the exact same number of BLACK guards.",
+                    "AVL vs Red-Black: AVL panics and rotates everything. Red-Black calmly says 'Just paint the uncle black, bro 🎨🖤'",
+                    "≤ 2 log₂(n + 1)",
+                    "Insert: ≤ 2 rotations · Delete: ≤ 3 rotations (O(1) amortized)",
+                    "Only 1 color bit per node (+ parent/children)",
+                    List.of("Fewer rotations than AVL under heavy insert/delete workloads", "Powers std::map, Java TreeMap, Linux CFS scheduler"),
+                    List.of("Slightly taller than AVL, so pure lookups can take a few more hops", "Deletion fixup has multiple subtle symmetry cases")
             ),
             new TreeDefinitionDto(
                     TreeType.B_TREE.name(),
@@ -126,7 +150,15 @@ public final class TreeCatalog {
                                     "Non-sequential keys sorted inside multi-key blocks."),
                             new TreeExampleDto("DEL", "Borrow / Merge Ready", List.of(10, 20, 30, 40, 50),
                                     "Build this, then delete 10 or 40 to watch key borrowing and merging.")
-                    )
+                    ),
+                    "📦",
+                    "Like wide filing cabinets instead of skinny folders: pack multiple keys into one disk page so you find data in 3–4 disk reads out of millions of records!",
+                    "Binary trees: 'Let's take 30 stairs down.' B-Tree: 'I brought a wide elevator. 3 floors, take it or leave it 🛗📦'",
+                    "O(log_m n) — ultra-shallow!",
+                    "Split / Borrow / Merge along root-to-leaf path",
+                    "Contiguous multi-key blocks aligned to disk/cache pages",
+                    List.of("Minimizes slow disk/SSD I/O via high branching factor", "Always perfectly height-balanced across every leaf"),
+                    List.of("Data scattered across internal & leaf nodes slows range scans", "More complex node split/merge logic than binary trees")
             ),
             new TreeDefinitionDto(
                     TreeType.B_PLUS.name(),
@@ -156,7 +188,15 @@ public final class TreeCatalog {
                                     "See how data keys settle into sorted, linked leaves."),
                             new TreeExampleDto("DEL", "Leaf Underflow Setup", List.of(5, 10, 15, 20, 25, 30),
                                     "Build this, then delete 5 or 20 to see leaf borrow/merge & router updates.")
-                    )
+                    ),
+                    "🗄️",
+                    "Think of a book's Table of Contents (internal routers) pointing down to actual chapters laid side-by-side at the bottom. Want pages 20–50? Jump to 20 and follow the arrows →!",
+                    "SQL: `SELECT * WHERE id BETWEEN 100 AND 5000`. B+ Tree: 'Hold my linked-leaf pointers, I got this in one horizontal sprint 🏃‍♂️💨'",
+                    "O(log_m n) — fattest internal fan-out",
+                    "Leaf splits copy separator up; leaf chains stay linked",
+                    "Routers hold keys only → huge fan-out; leaves store data + next ptr",
+                    List.of("Blazingly fast range queries via sequential linked leaves", "Higher fan-out in internal nodes than standard B-Tree"),
+                    List.of("Even root hits must travel all the way down to a leaf", "Duplicate separator keys exist in internal routing layer")
             )
     );
 
